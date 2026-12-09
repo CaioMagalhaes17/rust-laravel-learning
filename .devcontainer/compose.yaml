@@ -1,0 +1,46 @@
+name: rust-aprendizado
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    entrypoint: ["/usr/local/bin/dev-entrypoint.sh"]
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/rust-aprendizado
+      - cargo-home:/home/vscode/.cargo
+      - node-modules:/workspaces/rust-aprendizado/node_modules
+      - cargo-target:/workspaces/rust-aprendizado/target
+    environment:
+      POSTGRES_FORWARD_HOST: postgres
+      CARGO_HOME: /home/vscode/.cargo
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    container_name: rust-aprendizado-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: laravel
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d laravel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres-data:
+  cargo-home:
+  node-modules:
+  cargo-target:
