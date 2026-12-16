@@ -1,7 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct OnibusId(pub u64);
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Onibus {
     id: OnibusId,
     placa: String,

@@ -1,7 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct CidadeId(pub u64);
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Cidade {
     id: CidadeId,
     nome: String,

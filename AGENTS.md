@@ -6,16 +6,18 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 
 This project is for learning Rust and Domain-Driven Design (DDD), not for production use. It models a road passenger transport agency, with domain concepts such as buses, cities, and itineraries.
 
-The backend will be organized into three layers:
+The backend is organized around DDD:
 
-- `src/domain/` — Business entities, value objects, and rules. This layer is independent of Laravel, HTTP, and the database.
-- `src/core/` — Application use cases that coordinate domain operations.
-- `src/infra/` — Laravel integration, HTTP handlers, persistence, and other external integrations.
+- `src/domain/enterprise/` — Business entities, value objects, and rules. Independent of Laravel, HTTP, and the database.
+- `src/domain/application/` — Use cases, repository ports, and adapters that coordinate domain operations. Independent of Laravel, HTTP, and the database.
+- `src/infra/` — Laravel integration, HTTP handlers, persistence implementations, and other external integrations.
 
-Dependencies point inward: `infra` can depend on `core` and `domain`, `core` can depend on `domain`, and `domain` does not depend on either outer layer.
+Dependencies point inward: `infra` can depend on `domain/application` and `domain/enterprise`; `domain/application` can depend on `domain/enterprise`; `domain/enterprise` does not depend on application or infrastructure. Repository and adapter implementations live in `infra` and fulfill the ports declared in `src/domain/application/`.
 
 ## Project Layout
 
+- `src/domain/enterprise/` — Entities, value objects, and domain rules.
+- `src/domain/application/` — Use cases, repository ports, and adapters.
 - `src/infra/app.rs` — Application configuration (`Application::configure()`), migrations, auth, routing, and middleware.
 - `src/infra/routes/` — Route definitions (`web.rs`, `api.rs`, `channels.rs`).
 - `src/infra/http/handlers/` — Request handlers organized by resource.
@@ -43,7 +45,7 @@ Dependencies point inward: `infra` can depend on `core` and `domain`, `core` can
 - Check the installed framework docs first. Never guess Laravel for Rust APIs from Laravel PHP or other Rust frameworks—use the `writing-laravel-rust-apps` skill to locate and read the exact Markdown docs for the installed `laravel-rust` version.
 - Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's factory and policy in the same file as the model, and group small sets of events or listeners together rather than splitting every type into its own file.
 - Keep handlers lean and resource-oriented, using standard CRUD actions (`index`, `show`, `create`, `store`, `edit`, `update`, `destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler module rather than adding custom verb functions to an existing resource.
-- Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious _why_, never to narrate what the code does.
+- Write expressive, direct, idiomatic Rust. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection. Repository ports and adapters belong in `src/domain/application/` when a use case needs them; implementations belong in `src/infra/`. Do not add unused wrappers. Use comments sparingly—only for a non-obvious _why_, never to narrate what the code does.
 - Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`app.get`, `app.post`, etc.) with subsystem fakes (`queue::fake`, `mail::fake`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
 
 ## Skills

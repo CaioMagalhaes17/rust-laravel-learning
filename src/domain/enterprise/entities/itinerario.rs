@@ -3,7 +3,7 @@ use super::CidadeId;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ItinerarioId(pub u64);
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Itinerario {
     id: ItinerarioId,
     cidades: Vec<CidadeId>,

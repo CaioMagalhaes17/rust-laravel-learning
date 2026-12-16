@@ -60,7 +60,7 @@ fn passagem_vincula_passageiro_e_viagem_e_respeita_o_limite_de_assentos() {
     let id = PassagemId(1);
     for assento in [0, 43] {
         assert_eq!(
-            Passagem::emitir(id, passageiro.id(), &viagem, assento).unwrap_err(),
+            Passagem::new(id, passageiro.id(), &viagem, assento).unwrap_err(),
             ErroPassagem {
                 assento,
                 capacidade: 42,
@@ -69,7 +69,7 @@ fn passagem_vincula_passageiro_e_viagem_e_respeita_o_limite_de_assentos() {
     }
 
     for assento in [1, 42] {
-        let passagem = Passagem::emitir(id, passageiro.id(), &viagem, assento).unwrap();
+        let passagem = Passagem::new(id, passageiro.id(), &viagem, assento).unwrap();
         assert_eq!(passagem.id(), id);
         assert_eq!(passagem.passageiro_id(), passageiro.id());
         assert_eq!(passagem.viagem_id(), viagem.id());

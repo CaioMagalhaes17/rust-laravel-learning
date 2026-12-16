@@ -3,7 +3,7 @@ use super::{PassageiroId, Viagem, ViagemId};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct PassagemId(pub u64);
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Passagem {
     id: PassagemId,
     passageiro_id: PassageiroId,
@@ -12,7 +12,7 @@ pub struct Passagem {
 }
 
 impl Passagem {
-    pub fn emitir(
+    pub fn new(
         id: PassagemId,
         passageiro_id: PassageiroId,
         viagem: &Viagem,

@@ -5,7 +5,7 @@ use super::{ItinerarioId, Onibus, OnibusId};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ViagemId(pub u64);
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Viagem {
     id: ViagemId,
     itinerario_id: ItinerarioId,
