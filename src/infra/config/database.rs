@@ -4,7 +4,7 @@ use laravel::config::{self, Env};
 #[config::section]
 fn database(env: &Env) -> Database {
     let mut database = Database::from_env(env);
-    const teste = '';
+
     database
         .add_connection(
             "postgres",
