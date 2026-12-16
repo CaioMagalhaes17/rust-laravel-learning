@@ -8,7 +8,7 @@ use crate::domain::enterprise::entities::{
 
 #[test]
 fn busca_passagem_salva_e_rejeita_id_inexistente() {
-    let mut repositorio = PassagemEmMemoria::new();
+    let repositorio = PassagemEmMemoria::new();
     let passageiro = Passageiro::new(PassageiroId(1), "Ana").unwrap();
     let onibus = Onibus::new(OnibusId(1), "ABC1D23", 42).unwrap();
     let viagem = Viagem::new(

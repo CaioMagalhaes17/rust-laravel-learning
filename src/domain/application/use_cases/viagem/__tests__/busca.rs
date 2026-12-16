@@ -6,7 +6,7 @@ use crate::domain::enterprise::entities::{ItinerarioId, Onibus, OnibusId, Viagem
 
 #[test]
 fn busca_viagem_salva_e_rejeita_id_inexistente() {
-    let mut repositorio = ViagemEmMemoria::new();
+    let repositorio = ViagemEmMemoria::new();
     let onibus = Onibus::new(OnibusId(1), "ABC1D23", 42).unwrap();
     let partida = UNIX_EPOCH + Duration::from_secs(2_000_000_000);
     repositorio.salvar(Viagem::new(ViagemId(1), ItinerarioId(1), &onibus, partida));

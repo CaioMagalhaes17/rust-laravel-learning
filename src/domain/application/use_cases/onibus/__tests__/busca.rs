@@ -4,7 +4,7 @@ use crate::domain::enterprise::entities::{Onibus, OnibusId};
 
 #[test]
 fn busca_onibus_salvo_e_rejeita_id_inexistente() {
-    let mut repositorio = OnibusEmMemoria::new();
+    let repositorio = OnibusEmMemoria::new();
     repositorio.salvar(Onibus::new(OnibusId(1), "ABC1D23", 42).unwrap());
 
     let encontrado = buscar(&repositorio, OnibusId(1)).unwrap();
